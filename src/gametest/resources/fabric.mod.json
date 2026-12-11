@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "powerstrike-gametest",
+	"version": "1.0.0",
+	"name": "Powerstrike tests",
+	"description": "Loads the mod, joins a world, and strikes placed seams of ore, stone and trunks with enchanted tools.",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"justfatlard.powerstrike.gametest.SmokeTest",
+			"justfatlard.powerstrike.gametest.CrackTest"
+		]
+	},
+	"depends": {
+		"powerstrike-justfatlard": "*",
+		"fabric-client-gametest-api-v1": "*"
+	}
+}
