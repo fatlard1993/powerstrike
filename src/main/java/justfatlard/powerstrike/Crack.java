@@ -141,9 +141,27 @@ public final class Crack {
 		return tool.getDestroySpeed(state) > 1.0F && (!state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state));
 	}
 
-	/** With Better Trees felling trees, an axe on a log is its business, and two fellings is one too many. */
-	static boolean leftToTrees(BlockState state, PowerstrikeConfig config) {
-		return BETTER_TREES && config.deferLogsToBetterTrees && state.is(BlockTags.LOGS);
+	/** Set once a Better Trees without its felling check has been met and said so. */
+	private static boolean treesTooOld = false;
+
+	/**
+	 * When Better Trees will fell the tree this log stands in, it is that mod's business, and two fellings
+	 * is one too many. It is asked rather than assumed, so with felling off (for the server or for this
+	 * player), sneaking, or no axe in hand, the crack takes logs as it takes anything else; and a log lying
+	 * on its side, a fallen trunk or a branch, is never Better Trees' to fell. A Better Trees too old to be
+	 * asked gets every log left to it, as before there was a question to ask.
+	 */
+	static boolean leftToTrees(ServerPlayer player, BlockState state, PowerstrikeConfig config) {
+		if (!BETTER_TREES || !config.deferLogsToBetterTrees || !state.is(BlockTags.LOGS)) return false;
+		try {
+			return TreesBridge.fells(player, state);
+		} catch (LinkageError tooOld) {
+			if (!treesTooOld) {
+				treesTooOld = true;
+				Powerstrike.LOGGER.warn("Better Trees is too old to say when it fells a tree, so every log is left to it", tooOld);
+			}
+			return true;
+		}
 	}
 
 	/**
@@ -178,7 +196,7 @@ public final class Crack {
 		int enchantment = levelOf(level, tool);
 		if (enchantment <= 0) return;
 		PowerstrikeConfig config = Powerstrike.config();
-		if (!takes(state, tool, config) || leftToTrees(state, config)) return;
+		if (!takes(state, tool, config) || leftToTrees(player, state, config)) return;
 
 		breaking = true;
 		try {
@@ -424,7 +442,7 @@ public final class Crack {
 	/** The blocks a crack would take, without breaking any: the preview's, and the tests'. */
 	public static List<BlockPos> plan(ServerLevel level, ServerPlayer player, BlockPos origin, BlockState state, ItemStack tool, int enchantment) {
 		PowerstrikeConfig config = Powerstrike.config();
-		if (!takes(state, tool, config) || leftToTrees(state, config)) return List.of();
+		if (!takes(state, tool, config) || leftToTrees(player, state, config)) return List.of();
 		// The tool as it will be once the block hit and each block planned have been paid for.
 		ItemStack worn = tool.copy();
 		if (worn.isDamageableItem()) worn.setDamageValue(worn.getDamageValue() + cost(worn));

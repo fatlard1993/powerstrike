@@ -55,7 +55,7 @@ public final class PowerstrikeConfig {
 	@Entry(label = "Ore families from other mods", description = "Count the stone and deepslate kinds of another mod's ore together, through the c:ores tags")
 	public boolean conventionOreFamilies = true;
 
-	@Entry(label = "Leave logs to Better Trees", description = "With Better Trees installed, an axe on a log fells it the Better Trees way and this enchantment stays out of it")
+	@Entry(label = "Leave logs to Better Trees", description = "With Better Trees installed, a log it is going to fell is left to it; with its felling off, or sneaking past it, the crack splits logs")
 	public boolean deferLogsToBetterTrees = true;
 
 	@Section("Cost")

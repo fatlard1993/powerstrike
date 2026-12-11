@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.powerstrike.gametest.SmokeTest",
-			"justfatlard.powerstrike.gametest.CrackTest"
+			"justfatlard.powerstrike.gametest.CrackTest",
+			"justfatlard.powerstrike.gametest.LeftToBetterTrees"
 		]
 	},
 	"depends": {

@@ -12,3 +12,13 @@ pluginManagement {
 include ':pandorical'
 project(':pandorical').projectDir = new File(rootProject.projectDir, '../pandorical')
 
+// Soft: compiled against for Better Trees' felling check, guarded at runtime, and loaded in the tests
+// so they can ask it both ways. The jar never carries it.
+if (!new File(rootProject.projectDir, '../better-trees/build.gradle').exists()) {
+	throw new GradleException(
+		"powerstrike compiles against Better Trees, so the better-trees repo has to sit beside this one at ../better-trees:\n" +
+		"  git clone https://github.com/fatlard1993/better-trees ../better-trees\n" +
+		"Better Trees stays optional at runtime; this is a build-time dependency only.")
+}
+include ':better-trees'
+project(':better-trees').projectDir = new File(rootProject.projectDir, '../better-trees')
