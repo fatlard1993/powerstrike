@@ -1,0 +1,52 @@
+# Powerstrike
+
+A Fabric mod with one enchantment for mining tools. Every swing of a Powerstrike pickaxe, axe, shovel or hoe lands as a hard hit, and when the block finally goes the blow carries on through it: a crack splits on through the blocks of the same kind beyond the one you hit, the way rock and wood actually crack. Drive it into a rock face and it runs in along your swing; strike an ore vein and it follows the vein; take an axe to a trunk and it splits up and down the grain.
+
+## The enchantment
+
+- **Powerstrike I to III**, on pickaxes, axes, shovels and hoes from the enchanting table, and on any of those or shears from a book. Librarians sell the books, and they turn up in loot, like any table enchantment.
+- **Into the face.** The crack runs the way your swing went: in through the face you struck, so a swing at a wall drives into the wall and a swing at the floor drives down. It goes straight on while it can, and never comes back out of the face you struck.
+- **Along the vein.** Where the block ahead is not of the kind, the crack turns to follow the vein, wherever more of it lies beyond, and if the vein runs both ways from there it splits both ways along it, the way a crack meeting a seam does. Struck across a seam of ore, it runs along the seam.
+- **Along the grain.** An axe splits a log along its grain: up and down a standing trunk, along a fallen one, only into logs lying the same way and never sideways into the trunk beside it.
+- **Longer and branchier** with the level: up to 8, 20 or 32 more blocks, running up to 5, 8 or 11 blocks on from the one you hit. In rock it now and then splits off to the side and on at an angle, most often near the block you hit and less the farther it runs, and more often at each level. Wood does not branch.
+- **Harder blocks crack less.** Dirt, stone and logs, anything up to a hardness of 2, crack the full count and length. A harder block cracks both times the square root of 2 over its hardness: ores and deepslate (3) about four fifths, deepslate ores (4.5) two thirds, ancient debris (30) a quarter, obsidian (50) a fifth, so a level III blow into obsidian takes the block hit and 6 more at most, 2 deep. A block nothing can break, bedrock or reinforced deepslate, is never part of a crack.
+- **The same kind** is the same block, or one of its family: an ore's stone and deepslate kinds are one vein, a log goes with its wood and its stripped kinds, dirt and grass are one patch, and badlands terracotta is one band whatever its colour. Another mod's ores pair up the same way through their `c:ores` tags. A family is a block tag under `powerstrike-justfatlard:family/`, so a datapack can add one.
+- **The right tool only.** A crack only starts from a block your tool is meant for, and only takes blocks it would drop: a pickaxe in dirt breaks the one block, and a stone pickaxe does not take diamond ore.
+- **Natural blocks only**, unless an op says otherwise: ores, logs, leaves, stone, dirt, sand, gravel, netherrack and the like (the `powerstrike-justfatlard:natural` block tag). A swing at a plank wall or a brick floor breaks one block. Chests, signs and anything else holding something are never taken, nor beds, doors, spawners or suspicious sand.
+
+## Hard hits
+
+Mining takes as long as it always has; only the blow is heavier. Every swing at a block lands as a hard hit, about two a second while you hold it: the block's own hit sound, louder and lower, with a strong attack on top and a light grunt from you (a pillager's mutter, pitched up and kept quiet: the game has no grunt of its own). When the crack goes, it splits with the block's break sound, loud and low, and the bang of a door being bashed. The sounds come from the server, so everyone nearby hears them, with or without Pandorical. A Powerstrike tool swings the game's heavy whack instead of a tap, which any client draws; the enchantment's whack comes off the tool again with the enchantment, and a tool that already swings some way of its own keeps it.
+
+## What it costs
+
+Every block in the crack is broken the way breaking it on its own would be, so:
+
+- it costs the tool its point of durability, which Unbreaking can spare as usual, and the crack stops a point before the tool would break;
+- it drops what it would drop, with your Fortune or Silk Touch, and its experience, where that block stood;
+- it costs a little hunger: the game's own for a broken block, and 0.05 exhaustion more (32 blocks is under half a food point).
+
+## Not wrecking things
+
+- **Every swing strikes through**, sneaking or not. For a single block, mine with another tool, or one the block is not meant for.
+- **See it first.** When you start mining a block, gold motes trace the crack it will split. The crack shown is the crack that breaks, branches and all. Turn it off in the mod menu, or with `/pandorical settings powerstrike-justfatlard preview false`.
+- **Protection holds.** Each block is broken through the game's own break, so anything that stops you breaking a block stops the crack taking it: spawn protection, adventure mode, glued blocks, a spawn pen. The crack does not run past a block it was refused.
+- **Better Trees fells trees.** With Better Trees installed, an axe on a log is left to it, so a tree is never felled twice over. An op can turn that off.
+
+## Settings
+
+Ops find the server's settings on the mod's page in Pandorical's mod menu, or in `config/powerstrike-justfatlard.json`: how many blocks, how long a crack and how much it branches at level I and per level after, the hardness that still cracks in full, whether only natural blocks count, the families from other mods, leaving logs to Better Trees, the hunger, and sparing the tool.
+
+## Pandorical
+
+Powerstrike runs on the server, and needs Pandorical there; it targets the versions in this mod's `gradle.properties`. Players need nothing installed. A player with Pandorical gets the settings in the mod menu; everyone else reaches the same settings with `/pandorical settings`. The outline is particles every client draws.
+
+## Development
+
+`./gradlew build` compiles. `xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest -Ptest.level=full` launches a client off-screen and strikes placed blocks with enchanted tools, the player placed so the swing goes the way each case needs: a seam of iron ore in stone struck along it cracks exactly the level's length on along the swing (four fifths of it, iron ore being hard), its deepslate kind with it, nothing behind the face, the stone and coal beside it left, a point of durability per block, each block's raw iron where it stood, and the preview planning the very blocks that break; struck across, it follows the seam both ways and leaves the ore beside it; solid stone with branching at its most splits, but inside its count, its length and the face, and solid obsidian struck the same way cracks a fifth as far and far fewer blocks; a Powerstrike tool takes the whack swing and gives it up with the enchantment; a pickaxe in dirt breaks one; a worn pickaxe stops a point short.
+
+The icon is drawn by `generate_icon.py` from the game's own textures.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
