@@ -1,0 +1,46 @@
+{
+	"schemaVersion": 1,
+	"id": "powerstrike-justfatlard",
+	"version": "${version}",
+	"name": "Powerstrike",
+	"description": "A tool enchantment that splits a crack through the blocks beyond the one you mine: into the rock along your swing, down an ore vein, or along a log's grain",
+	"authors": [
+		"justfatlard"
+	],
+	"contact": {
+		"homepage": "https://github.com/fatlard1993/powerstrike",
+		"sources": "https://github.com/fatlard1993/powerstrike",
+		"issues": "https://github.com/fatlard1993/powerstrike/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/powerstrike-justfatlard/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"justfatlard.powerstrike.Powerstrike"
+		]
+	},
+	"mixins": [
+		"powerstrike.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loaderVersion}",
+		"fabric-api": "${fabricApiVersion}",
+		"minecraft": "${minecraftDependency}",
+		"java": ">=25",
+		"pandorical": ">=15.44.0"
+	},
+	"breaks": {
+		"pandorical": "<15.0.0"
+	},
+	"suggests": {
+		"better-trees-justfatlard": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.donate": "https://github.com/sponsors/fatlard1993"
+			}
+		}
+	}
+}

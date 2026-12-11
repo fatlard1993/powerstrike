@@ -1,0 +1,16 @@
+{
+	"replace": false,
+	"values": [
+		"minecraft:suspicious_sand",
+		"minecraft:suspicious_gravel",
+		"minecraft:budding_amethyst",
+		"minecraft:spawner",
+		"minecraft:trial_spawner",
+		"minecraft:vault",
+		"minecraft:reinforced_deepslate",
+		"minecraft:creaking_heart",
+		"#minecraft:beds",
+		"#minecraft:doors",
+		"#minecraft:shulker_boxes"
+	]
+}

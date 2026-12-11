@@ -1,0 +1,14 @@
+{
+	"overview": [
+		"Enchant a pickaxe, axe, shovel or hoe with Powerstrike and every swing lands as a hard hit, and when the block goes a crack splits on through the blocks beyond it: into the rock along your swing, down an ore vein, along a log's grain. The harder the block, the shorter the crack."
+	],
+	"versions": {
+		"1.0.0": [
+			"Powerstrike, a tool enchantment up to level III, from the enchanting table, librarians and loot: breaking a block cracks on through up to 8, 20 or 32 more blocks of the same kind, running up to 5, 8 or 11 blocks from the one you hit and branching more with each level. Anything harder than a log cracks less: obsidian a fifth as far.",
+			"The crack drives into the face along your swing and follows an ore vein where it turns; an axe splits a log along its grain, up and down a standing trunk or along a fallen one, never into the trunk beside it.",
+			"Each block costs the tool its durability and drops what it would and where it stood, as breaking it alone would. The crack stops a point before the tool breaks.",
+			"Every swing at a block lands as a hard hit, heard by everyone nearby: the block's hit sound louder and lower, a strong attack and a light grunt, and a heavy split when the crack goes. The tool swings the game's heavy whack. Mining takes no longer than it did.",
+			"Gold motes trace the crack when you start mining. Ops can lengthen the crack, change how much it branches and how hard a block still cracks in full, or let it take any block, not only natural ones."
+		]
+	}
+}
