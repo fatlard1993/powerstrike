@@ -1,6 +1,7 @@
 package justfatlard.powerstrike;
 
 import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.api.SettingsApi;
 import justfatlard.pandorical.api.config.ConfigFile;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -31,6 +32,7 @@ public final class Powerstrike implements ModInitializer {
 		ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(MOD_ID, "powerstrike"));
 
 	private static ConfigFile<PowerstrikeConfig> config;
+	static SettingsApi.Setting<Boolean> preview;
 
 	public static PowerstrikeConfig config() {
 		return config.get();
@@ -40,6 +42,10 @@ public final class Powerstrike implements ModInitializer {
 	public void onInitialize() {
 		config = PandoricalApi.config(MOD_ID, "Powerstrike", PowerstrikeConfig.class);
 
+		preview = PandoricalApi.settings().group(MOD_ID, "Powerstrike")
+			.toggle("preview", "Show what will break", true)
+			.describe("A dotted outline of the crack when you start mining a block");
+
 		// The crack itself is started from ServerPlayerGameModeMixin, once a break has been paid for, and
 		// the hard hits of a held swing from its tick.
 		AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
@@ -47,6 +53,7 @@ public final class Powerstrike implements ModInitializer {
 					&& player instanceof ServerPlayer serverPlayer) {
 				Strike.markSwing(serverLevel, serverPlayer.getMainHandItem());
 				Strike.hardHit(serverLevel, serverPlayer, pos);
+				Preview.show(serverLevel, serverPlayer, pos);
 			}
 			return InteractionResult.PASS;
 		});
