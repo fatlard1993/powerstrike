@@ -10,6 +10,7 @@
 		"fabric-client-gametest": [
 			"justfatlard.powerstrike.gametest.SmokeTest",
 			"justfatlard.powerstrike.gametest.CrackTest",
+			"justfatlard.powerstrike.gametest.HeavySwing",
 			"justfatlard.powerstrike.gametest.LeftToBetterTrees"
 		]
 	},

@@ -2,6 +2,7 @@ package justfatlard.powerstrike;
 
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.api.SettingsApi;
+import justfatlard.pandorical.api.SwingStyle;
 import justfatlard.pandorical.api.config.ConfigFile;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -45,6 +46,8 @@ public final class Powerstrike implements ModInitializer {
 		preview = PandoricalApi.settings().group(MOD_ID, "Powerstrike")
 			.toggle("preview", "Show what will break", true)
 			.describe("A dotted outline of the crack when you start mining a block");
+
+		PandoricalApi.swings().style(ENCHANTMENT, SwingStyle.HEAVY);
 
 		// The crack itself is started from ServerPlayerGameModeMixin, once a break has been paid for, and
 		// the hard hits of a held swing from its tick.

@@ -28,7 +28,7 @@
 		"fabric-api": "${fabricApiVersion}",
 		"minecraft": "${minecraftDependency}",
 		"java": ">=25",
-		"pandorical": ">=15.44.0"
+		"pandorical": ">=15.49.0"
 	},
 	"breaks": {
 		"pandorical": "<15.0.0"
