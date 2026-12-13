@@ -8,7 +8,7 @@ A Fabric mod with one enchantment for mining tools. Every swing of a Powerstrike
 - **Into the face.** The crack runs the way your swing went: in through the face you struck, so a swing at a wall drives into the wall and a swing looking steeply down at the floor drives down. Looking down at a slant over a block's top, as at the lower block of a tunnel once the upper is mined, it drives on the way you face instead of digging a hole. It goes straight on while it can, and never comes back out of the face you struck.
 - **Along the vein.** Where the block ahead is not of the kind, the crack turns to follow the vein, wherever more of it lies beyond, and if the vein runs both ways from there it splits both ways along it, the way a crack meeting a seam does. Struck across a seam of ore, it runs along the seam.
 - **Along the grain.** An axe splits a log along its grain: up and down a standing trunk, along a fallen one, only into logs lying the same way and never sideways into the trunk beside it.
-- **Longer and branchier** with the level: up to 8, 20 or 32 more blocks, running up to 5, 8 or 11 blocks on from the one you hit. In rock it now and then splits off to the side and on at an angle, most often near the block you hit and less the farther it runs, and more often at each level. Wood does not branch.
+- **Longer and branchier** with the level: up to 4, 10 or 16 more blocks, running up to 3, 5 or 7 blocks on from the one you hit. In rock it now and then splits off to the side and on at an angle, most often near the block you hit and less the farther it runs, and more often at each level. Wood does not branch.
 - **Harder blocks crack less.** Dirt, stone and logs, anything up to a hardness of 2, crack the full count and length. A harder block cracks both times the square root of 2 over its hardness: ores and deepslate (3) about four fifths, deepslate ores (4.5) two thirds, ancient debris (30) a quarter, obsidian (50) a fifth, so a level III blow into obsidian takes the block hit and 6 more at most, 2 deep. A block nothing can break, bedrock or reinforced deepslate, is never part of a crack.
 - **The same kind** is the same block, or one of its family: an ore's stone and deepslate kinds are one vein, a log goes with its wood and its stripped kinds, dirt and grass are one patch, and badlands terracotta is one band whatever its colour. Another mod's ores pair up the same way through their `c:ores` tags. A family is a block tag under `powerstrike-justfatlard:family/`, so a datapack can add one.
 - **The right tool only.** A crack only starts from a block your tool is meant for, and only takes blocks it would drop: a pickaxe in dirt breaks the one block, and a stone pickaxe does not take diamond ore.
@@ -24,7 +24,7 @@ Every block in the crack is broken the way breaking it on its own would be, so:
 
 - it costs the tool its point of durability, which Unbreaking can spare as usual, and the crack stops a point before the tool would break;
 - it drops what it would drop, with your Fortune or Silk Touch, and its experience, where that block stood;
-- it costs a little hunger: the game's own for a broken block, and 0.05 exhaustion more (32 blocks is under half a food point).
+- it costs a little hunger: the game's own for a broken block, and 0.05 exhaustion more (16 blocks is under a quarter of a food point).
 
 ## Not wrecking things
 

@@ -19,27 +19,27 @@ public final class PowerstrikeConfig {
 	@Section("Size")
 	@Entry(label = "Blocks at level I", description = "How many more blocks a strike breaks besides the one you hit, at level I")
 	@Range(min = 0, max = 256)
-	public int blocksAtFirstLevel = 8;
+	public int blocksAtFirstLevel = 4;
 
 	@Entry(label = "More blocks per level", description = "Added to that for each level past I")
 	@Range(min = 0, max = 256)
-	public int blocksPerLevel = 12;
+	public int blocksPerLevel = 6;
 
 	@Entry(label = "Crack length at level I", description = "How far the crack runs on from the block you hit, counted in blocks along it")
 	@Range(min = 1, max = 32)
-	public int lengthAtFirstLevel = 5;
+	public int lengthAtFirstLevel = 3;
 
 	@Entry(label = "Length added per level", description = "Added to the length for each level past I")
 	@Range(min = 0, max = 16)
-	public int lengthPerLevel = 3;
+	public int lengthPerLevel = 2;
 
 	@Entry(label = "Branching at level I", description = "The chance the crack splits at the block you hit, fading to none at its full length")
 	@Range(min = 0, max = 1, step = 0.05)
-	public double branchingAtFirstLevel = 0.2;
+	public double branchingAtFirstLevel = 0.1;
 
 	@Entry(label = "Branching added per level", description = "Added to that chance for each level past I")
 	@Range(min = 0, max = 1, step = 0.05)
-	public double branchingPerLevel = 0.2;
+	public double branchingPerLevel = 0.1;
 
 	@Entry(label = "Full hardness", description = "A block up to this hard (stone is 1.5, logs 2) cracks the whole count and length; a harder one by the square root of how many times harder, so obsidian (50) cracks a fifth")
 	@Range(min = 0.5, max = 50, step = 0.5)
