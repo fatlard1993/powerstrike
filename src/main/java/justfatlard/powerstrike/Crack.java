@@ -41,7 +41,8 @@ import net.minecraft.world.phys.shapes.Shapes;
  * <ul>
  * <li><b>Stone, ore, dirt and the rest</b> crack in the direction of the swing: into the face the player's
  * line of sight entered the block by, snapped to that face, so a swing at a wall drives into the wall and a
- * swing at the floor drives down. Each step goes straight on while the block ahead is of the same kind.
+ * swing looking steeply down at the floor drives down; a top or bottom face seen at a slant drives on the
+ * way the player faces instead. Each step goes straight on while the block ahead is of the same kind.
  * Where it is not, the crack turns along the vein: to the neighbouring block of the kind (any of the 26,
  * so a vein running corner to corner is followed) that best carries on, a block with more of the vein
  * beyond it first, then the one most along the swing, then a face before an edge before a corner; and if
@@ -164,18 +165,24 @@ public final class Crack {
 		}
 	}
 
+	/** How steeply a player looks down (or up) before a swing at a top (or bottom) face drives down (or up). */
+	static final float STEEP = 60.0F;
+
 	/**
 	 * The way the swing drives into the block: in through the face the player's line of sight enters it
 	 * by. A sight line that misses the block (the player turned away as it broke) falls back on the face
-	 * nearest the player's eye.
+	 * nearest the player's eye. A top or bottom face counts only for a steep look: at a slant over a
+	 * block's top, as at the lower block of a tunnel's face once the upper is mined, the swing drives on
+	 * the way the player faces instead of down into the floor.
 	 */
 	public static Direction swing(ServerPlayer player, BlockPos origin) {
 		Vec3 eye = player.getEyePosition();
 		Vec3 centre = Vec3.atCenterOf(origin);
 		Vec3 far = eye.add(player.getLookAngle().scale(eye.distanceTo(centre) + 2));
 		BlockHitResult hit = Shapes.block().clip(eye, far, origin);
-		if (hit != null) return hit.getDirection().getOpposite();
-		return Direction.getApproximateNearest(centre.subtract(eye));
+		Direction into = hit != null ? hit.getDirection().getOpposite() : Direction.getApproximateNearest(centre.subtract(eye));
+		if (into.getAxis() == Direction.Axis.Y && Math.abs(player.getXRot()) < STEEP) return player.getDirection();
+		return into;
 	}
 
 	/** The axis a log splits along, or null for a block with no grain. */

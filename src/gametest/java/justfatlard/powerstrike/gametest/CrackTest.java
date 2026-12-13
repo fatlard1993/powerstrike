@@ -84,6 +84,7 @@ public final class CrackTest implements FabricClientGameTest {
 				player.teleportTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
 
 				swing(level, player, server.registryAccess(), base.offset(0, 0, -16));
+				aimed(level, player, base.offset(-12, 0, -16));
 
 				// The wrong tool: a pickaxe in a patch of dirt.
 				BlockPos dirt = base.offset(8, 0, 0);
@@ -273,6 +274,25 @@ public final class CrackTest implements FabricClientGameTest {
 		player.setItemInHand(InteractionHand.MAIN_HAND, stabbing);
 		AttackBlockCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND, at, Direction.UP);
 		check(stab.equals(stabbing.get(DataComponents.ATTACK_ANIMATION)), "a plain pickaxe's own stab became " + stabbing.get(DataComponents.ATTACK_ANIMATION));
+	}
+
+	/**
+	 * The way a swing drives: straight on into a wall; along the floor, not down into it, for a block at
+	 * the player's feet seen over its top at a slant, as the lower block of a tunnel's face is once the
+	 * upper is mined; and down only for a block looked down on steeply.
+	 */
+	private static void aimed(ServerLevel level, ServerPlayer player, BlockPos at) {
+		fill(level, at.offset(-4, -2, -2), at.offset(4, 4, 2), Blocks.AIR);
+		fill(level, at.offset(0, -2, -2), at.offset(2, 0, 2), Blocks.STONE);
+		aim(player, at, Vec3.atCenterOf(at).add(-3, 0, 0));
+		check(Crack.swing(player, at) == Direction.EAST, "a level swing at a wall drives " + Crack.swing(player, at) + ", not east into it");
+		aim(player, at, Vec3.atCenterOf(at).add(-1.5, 1.6, 0));
+		check(Crack.swing(player, at) == Direction.EAST, "a swing looking down at a slant (" + Math.round(player.getXRot())
+			+ " degrees) over the block's top drives " + Crack.swing(player, at) + ", not on east along the floor");
+		aim(player, at, Vec3.atCenterOf(at).add(-0.3, 2.2, 0));
+		check(Crack.swing(player, at) == Direction.DOWN, "a swing looking steeply down (" + Math.round(player.getXRot())
+			+ " degrees) at the floor drives " + Crack.swing(player, at) + ", not down");
+		fill(level, at.offset(-4, -2, -2), at.offset(4, 4, 2), Blocks.AIR);
 	}
 
 	/** Puts the player's eye at {@code eye}, looking at the middle of {@code at}. */
