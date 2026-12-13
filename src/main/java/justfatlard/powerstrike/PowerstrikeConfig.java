@@ -9,35 +9,36 @@ import justfatlard.pandorical.api.config.Section;
  * mod's page by Pandorical. Whether a player sees the preview is a per-player setting instead, declared
  * in {@link Powerstrike}.
  *
- * <p>The defaults give a crack of up to 8, 20 and 32 more blocks at levels I to III, running up to 5, 8
- * and 11 blocks on from the block that was hit, splitting at the block hit one time in five, two in five
- * or three in five, and less often the farther it runs; all of that for a block up to the hardness of a
- * log, and less for a harder one.
+ * <p>The defaults give a crack of up to 4, 10 and 16 more blocks at levels I to III, running up to 3, 5
+ * and 7 blocks on from the block that was hit, splitting at the block hit one time in ten, two in ten or
+ * three in ten, and less often the farther it runs; all of that for a block up to the hardness of a log,
+ * and less for a harder one. The first defaults were twice that; a server that kept them, never having
+ * changed them, moves to these.
  */
 public final class PowerstrikeConfig {
 
 	@Section("Size")
-	@Entry(label = "Blocks at level I", description = "How many more blocks a strike breaks besides the one you hit, at level I")
+	@Entry(label = "Blocks at level I", was = "8", description = "How many more blocks a strike breaks besides the one you hit, at level I")
 	@Range(min = 0, max = 256)
 	public int blocksAtFirstLevel = 4;
 
-	@Entry(label = "More blocks per level", description = "Added to that for each level past I")
+	@Entry(label = "More blocks per level", was = "12", description = "Added to that for each level past I")
 	@Range(min = 0, max = 256)
 	public int blocksPerLevel = 6;
 
-	@Entry(label = "Crack length at level I", description = "How far the crack runs on from the block you hit, counted in blocks along it")
+	@Entry(label = "Crack length at level I", was = "5", description = "How far the crack runs on from the block you hit, counted in blocks along it")
 	@Range(min = 1, max = 32)
 	public int lengthAtFirstLevel = 3;
 
-	@Entry(label = "Length added per level", description = "Added to the length for each level past I")
+	@Entry(label = "Length added per level", was = "3", description = "Added to the length for each level past I")
 	@Range(min = 0, max = 16)
 	public int lengthPerLevel = 2;
 
-	@Entry(label = "Branching at level I", description = "The chance the crack splits at the block you hit, fading to none at its full length")
+	@Entry(label = "Branching at level I", was = "0.2", description = "The chance the crack splits at the block you hit, fading to none at its full length")
 	@Range(min = 0, max = 1, step = 0.05)
 	public double branchingAtFirstLevel = 0.1;
 
-	@Entry(label = "Branching added per level", description = "Added to that chance for each level past I")
+	@Entry(label = "Branching added per level", was = "0.2", description = "Added to that chance for each level past I")
 	@Range(min = 0, max = 1, step = 0.05)
 	public double branchingPerLevel = 0.1;
 
