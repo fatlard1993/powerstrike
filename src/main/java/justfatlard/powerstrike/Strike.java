@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <ul>
  * <li><b>A hard hit</b>, once a swing ({@link #SWING_TICKS} ticks) while a player mines with the tool and
  * once as they start: the block's own hit sound, louder and lower than the game plays it, a strong attack
- * on top, and a light grunt, a pillager's mutter pitched up and kept quiet, from the player.</li>
+ * on top.</li>
  * <li><b>The split</b>, when the crack goes: the block's break sound, loud and low, with the bang of a
  * zombie bashing a wooden door under it.</li>
  * <li><b>The swing</b>: a Powerstrike tool carries the {@code minecraft:attack_animation} component as a
@@ -61,7 +61,6 @@ final class Strike {
 		BlockSoundSet sounds = state.getSounds(level);
 		sounds.hitSound().ifPresent(hit -> level.playSound(null, pos, hit.value(), SoundSource.BLOCKS, 1.0F, sounds.pitch() * 0.6F));
 		level.playSound(null, pos, SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.7F, 0.65F);
-		level.playSound(null, player.blockPosition().above(), SoundEvents.PILLAGER_AMBIENT, SoundSource.PLAYERS, 0.2F, 1.4F);
 	}
 
 	/** The crack going, at the block hit. */
