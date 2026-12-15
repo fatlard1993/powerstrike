@@ -45,6 +45,10 @@ The blocks that count as one kind and as natural are block tags, so a datapack c
 
 Powerstrike runs on the server, and needs Pandorical there; it targets the versions in this mod's `gradle.properties`. Players need nothing installed. A player with Pandorical gets the settings in the mod menu; everyone else reaches the same settings with `/pandorical settings`. The outline is particles every client draws.
 
+### Mods that do the same job
+
+VeinMiner breaks a whole vein, and FallingTree a whole tree, from one block too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+
 ### Development
 
 `./gradlew build` compiles. `xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest -Ptest.level=full` launches a client off-screen and strikes placed blocks with enchanted tools, the player placed so the swing goes the way each case needs: a seam of iron ore in stone struck along it cracks exactly the level's length on along the swing (four fifths of it, iron ore being hard), its deepslate kind with it, nothing behind the face, the stone and coal beside it left, a point of durability per block, each block's raw iron where it stood, and the preview planning the very blocks that break; struck across, it follows the seam both ways and leaves the ore beside it; solid stone with branching at its most splits, but inside its count, its length and the face, and solid obsidian struck the same way cracks a fifth as far and far fewer blocks; a Powerstrike tool takes the whack swing and gives it up with the enchantment; a pickaxe in dirt breaks one; a worn pickaxe stops a point short. With Better Trees in the test run, an enchanted axe leaves a log to it while it fells, splits a trunk up and down its grain and not into the trunk beside it once felling is turned off, and splits a fallen trunk along the way it lies.

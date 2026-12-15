@@ -30,6 +30,10 @@
 		"java": ">=25",
 		"pandorical": ">=15.49.0"
 	},
+	"conflicts": {
+		"veinminer": "*",
+		"fallingtree": "*"
+	},
 	"breaks": {
 		"pandorical": "<15.0.0"
 	},
