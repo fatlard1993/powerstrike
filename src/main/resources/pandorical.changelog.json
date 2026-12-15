@@ -4,6 +4,9 @@
 	],
 	"group": "Tools and gear",
 	"versions": {
+		"1.0.2": [
+			"Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why."
+		],
 		"1.0.1": [
 			"A powerstrike swing no longer grunts: the borrowed pillager mutter sounded like a villager, so the hit is the block's own sound and the strong attack alone.",
 			"A powerstrike swing looking down at a slant drives on ahead instead of digging a hole: only a steep look down at the floor cracks downward.",
