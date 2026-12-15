@@ -3,7 +3,7 @@
 	"id": "powerstrike-justfatlard",
 	"version": "${version}",
 	"name": "Powerstrike",
-	"description": "A tool enchantment that splits a crack through the blocks beyond the one you mine: into the rock along your swing, down an ore vein, or along a log's grain",
+	"description": "A tool enchantment that cracks on through the blocks beyond the one you mine: into the rock, down the vein, along the grain",
 	"authors": [
 		"justfatlard"
 	],

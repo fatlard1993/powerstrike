@@ -2,6 +2,7 @@
 	"overview": [
 		"Enchant a pickaxe, axe, shovel or hoe with Powerstrike and every swing lands as a hard hit, and when the block goes a crack splits on through the blocks beyond it: into the rock along your swing, down an ore vein, along a log's grain. The harder the block, the shorter the crack."
 	],
+	"group": "Tools and gear",
 	"versions": {
 		"1.0.1": [
 			"A powerstrike swing no longer grunts: the borrowed pillager mutter sounded like a villager, so the hit is the block's own sound and the strong attack alone.",
