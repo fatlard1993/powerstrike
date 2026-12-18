@@ -12,7 +12,8 @@
 			"justfatlard.powerstrike.gametest.OldDefaultsMoveOn",
 			"justfatlard.powerstrike.gametest.CrackTest",
 			"justfatlard.powerstrike.gametest.HeavySwing",
-			"justfatlard.powerstrike.gametest.LeftToBetterTrees"
+			"justfatlard.powerstrike.gametest.LeftToBetterTrees",
+			"justfatlard.powerstrike.gametest.Showcase"
 		]
 	},
 	"depends": {

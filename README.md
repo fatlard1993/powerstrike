@@ -4,6 +4,8 @@
 
 One enchantment for mining tools. Every swing of a Powerstrike pickaxe, axe, shovel or hoe lands as a hard hit, and when the block finally goes the blow carries on through it: a crack splits on through the blocks of the same kind beyond the one you hit, the way rock and wood actually crack. Drive it into a rock face and it runs in along your swing; strike an ore vein and it follows the vein; take an axe to a trunk and it splits up and down the grain.
 
+![A rock face after one swing: a stepped seam of iron ore has split out along its length, leaving a staircase-shaped gap with raw iron lying where each block stood](screenshots/cracked.jpg)
+
 ## The enchantment
 
 - **Powerstrike I to III**, on pickaxes, axes, shovels and hoes from the enchanting table, and on any of those or shears from a book. Librarians sell the books, and they turn up in loot, like any table enchantment.
@@ -34,6 +36,8 @@ Every block in the crack is broken the way breaking it on its own would be, so:
 - **See it first.** When you start mining a block, gold motes trace the crack it will split. The crack shown is the crack that breaks, branches and all. Turn it off in the mod menu, or with `/pandorical settings powerstrike-justfatlard preview false`.
 - **Protection holds.** Each block is broken through the game's own break, so anything that stops you breaking a block stops the crack taking it: spawn protection, adventure mode, a block glued with [Kragle](https://github.com/fatlard1993/kragle), being held at the spawn by [Spawn Lock](https://github.com/fatlard1993/spawn-lock). The crack does not run past a block it was refused.
 - **Better Trees fells trees.** With [Better Trees](https://github.com/fatlard1993/better-trees) installed, a log it is about to fell is left to it, so a tree is never felled twice over. A fallen trunk or a branch, a log lying on its side, is never Better Trees' to fell, so the crack splits it along the way it lies. With its felling turned off, for the server or just for you, the crack splits logs like anything else. An op can turn the handing over off too.
+
+![A seam of iron ore in a rock face, being mined, with a gold mote over each block the crack will take when it gives](screenshots/crack.jpg)
 
 ## For server owners
 
