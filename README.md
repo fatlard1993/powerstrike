@@ -32,8 +32,8 @@ Every block in the crack is broken the way breaking it on its own would be, so:
 
 - **Every swing strikes through**, sneaking or not. For a single block, mine with another tool, or one the block is not meant for.
 - **See it first.** When you start mining a block, gold motes trace the crack it will split. The crack shown is the crack that breaks, branches and all. Turn it off in the mod menu, or with `/pandorical settings powerstrike-justfatlard preview false`.
-- **Protection holds.** Each block is broken through the game's own break, so anything that stops you breaking a block stops the crack taking it: spawn protection, adventure mode, glued blocks, a spawn pen. The crack does not run past a block it was refused.
-- **Better Trees fells trees.** With Better Trees installed, a log it is about to fell is left to it, so a tree is never felled twice over. A fallen trunk or a branch, a log lying on its side, is never Better Trees' to fell, so the crack splits it along the way it lies. With its felling turned off, for the server or just for you, the crack splits logs like anything else. An op can turn the handing over off too.
+- **Protection holds.** Each block is broken through the game's own break, so anything that stops you breaking a block stops the crack taking it: spawn protection, adventure mode, a block glued with [Kragle](https://github.com/fatlard1993/kragle), being held at the spawn by [Spawn Lock](https://github.com/fatlard1993/spawn-lock). The crack does not run past a block it was refused.
+- **Better Trees fells trees.** With [Better Trees](https://github.com/fatlard1993/better-trees) installed, a log it is about to fell is left to it, so a tree is never felled twice over. A fallen trunk or a branch, a log lying on its side, is never Better Trees' to fell, so the crack splits it along the way it lies. With its felling turned off, for the server or just for you, the crack splits logs like anything else. An op can turn the handing over off too.
 
 ## For server owners
 
@@ -45,7 +45,7 @@ The blocks that count as one kind and as natural are block tags, so a datapack c
 
 ### Pandorical
 
-Powerstrike runs on the server, and needs Pandorical there; it targets the versions in this mod's `gradle.properties`. Players need nothing installed. A player with Pandorical gets the settings in the mod menu; everyone else reaches the same settings with `/pandorical settings`. The outline is particles every client draws.
+Powerstrike runs on the server, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) there; it targets the versions in this mod's `gradle.properties`. Players need nothing installed. A player with Pandorical gets the settings in the mod menu; everyone else reaches the same settings with `/pandorical settings`. The outline is particles every client draws.
 
 ### Mods that do the same job
 
