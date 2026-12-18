@@ -1,6 +1,6 @@
 # Powerstrike
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/powerstrike"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/powerstrike"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 One enchantment for mining tools. Every swing of a Powerstrike pickaxe, axe, shovel or hoe lands as a hard hit, and when the block finally goes the blow carries on through it: a crack splits on through the blocks of the same kind beyond the one you hit, the way rock and wood actually crack. Drive it into a rock face and it runs in along your swing; strike an ore vein and it follows the vein; take an axe to a trunk and it splits up and down the grain.
 
