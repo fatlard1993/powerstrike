@@ -31,7 +31,7 @@ The blocks that count as one kind and as natural are block tags, so a datapack c
 
 ### Pandorical
 
-Powerstrike runs on the server, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) there; it targets the versions in this mod's `gradle.properties`. Players need nothing installed. A player with Pandorical gets the settings in the mod menu; everyone else reaches the same settings with `/pandorical settings`. The outline is particles every client draws.
+Powerstrike runs on the server, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical) there; it targets the versions in this mod's `gradle.properties`. Players need Pandorical on their own game as well: a server running it turns away a Java game without it. The settings are in its mod menu, and under `/pandorical settings`. The outline is particles every client draws.
 
 ### Mods that do the same job
 
